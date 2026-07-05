@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useBootReady } from "../boot/BootContext";
 
 /**
- * The site's single terminal touch — purely decorative. It does not execute
+ * The site's single terminal touch, purely decorative. It does not execute
  * anything; it's a compact "about" card rendered in a familiar shell style,
  * typed in line by line on load (skipped under prefers-reduced-motion).
  */
@@ -46,7 +46,7 @@ export function TerminalSnippet({ className = "" }: { className?: string }) {
       const t = setTimeout(() => setCi((c) => c + 1), 26);
       return () => clearTimeout(t);
     }
-    // line finished — pause, then move to next
+    // line finished, pause, then move to next
     const t = setTimeout(() => {
       setLi((l) => l + 1);
       setCi(0);

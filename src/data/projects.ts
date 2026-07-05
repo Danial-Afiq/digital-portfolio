@@ -14,8 +14,8 @@ export const projects: Project[] = [
       "A cross-platform Electron app that stores images and files locally, encrypted with AES-256 and protected by integrity checks. Built around a hardened renderer/main boundary, with generated thumbnails and lazy loading so large libraries stay fast.",
     tech: ["Electron", "React", "Node.js", "AES-256", "Context Isolation", "IPC"],
     problem:
-      "I wanted a private place to keep sensitive files on my own machine — encrypted at rest, with no cloud dependency and no decrypted data left exposed.",
-    role: "Sole developer — architecture, encryption flow, UI, packaging.",
+      "I wanted a private place to keep sensitive files on my own machine: encrypted at rest, with no cloud dependency and no decrypted data left exposed.",
+    role: "Sole developer: architecture, encryption flow, UI, packaging.",
     features: [
       "Local AES-256 encryption with integrity checks on stored content",
       "Secure IPC APIs using context isolation and a preload script",
@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "Packaged with Electron-Vite; automated builds via GitHub Actions (CI)",
     ],
     engineering: [
-      "Local-first design — nothing leaves the machine",
+      "Local-first design: nothing leaves the machine",
       "Context isolation + preload to keep the renderer sandboxed from Node",
       "A deliberate IPC surface between renderer and main process",
       "Caching/lazy loading to keep perceived performance high on big vaults",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "A restaurant ordering and review platform built with Flask. Customers browse the menu, order, pay, and leave reviews; the app handles accounts, email notifications, spam protection, and payment via Stripe. Built and led as a team of four.",
     tech: ["Python", "Flask", "Jinja", "Bootstrap", "Stripe API", "reCAPTCHA"],
     problem:
-      "Build a complete, usable ordering-and-review system for a restaurant — front to back — as a graded team project.",
+      "Build a complete, usable ordering-and-review system for a restaurant, front to back, as a graded team project.",
     role: "Led a team of 4. Graded Distinction.",
     features: [
       "Menu browsing, ordering, and product reviews",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "A desktop tool for moving files securely across a local network. Files are encrypted and then concealed inside a cover image with steganography before transfer; the receiver decodes and decrypts the original. Access is gated by an uploaded token that acts like a second factor, with event/log monitoring.",
     tech: ["Python", "Tkinter", "MySQL", "PyStego", "Plotly", "Cryptography"],
     problem:
-      "A team project to move files between machines on a LAN without exposing their contents — wrapped in a usable GUI.",
+      "A team project to move files between machines on a LAN without exposing their contents, wrapped in a usable GUI.",
     role: "UI designer & programmer in a team of 4. Earned grade A.",
     features: [
       "Encrypt a file, then hide it inside a cover image before sending",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     ],
     engineering: [
       "Confidentiality in transit via encryption before steganographic encoding",
-      "Defence in depth — encryption plus concealment, not obscurity alone",
+      "Defence in depth: encryption plus concealment, not obscurity alone",
       "Authentication through an uploaded access-token file",
       "Logging so transfers can be reviewed afterwards",
     ],
@@ -165,11 +165,11 @@ export const projects: Project[] = [
     year: "2021",
     accent: "emerald",
     summary:
-      "A defensive application-security project: finding and patching weaknesses in a deliberately vulnerable restaurant web app — insecure deserialization, template injection, session/cart tampering, and other OWASP Top 10 issues — and adding signature-based validation for cart data.",
+      "A defensive application-security project focused on finding and patching weaknesses in a deliberately vulnerable restaurant web app: insecure deserialization, template injection, session/cart tampering, and other OWASP Top 10 issues. It also adds signature-based validation for cart data.",
     tech: ["Python", "Flask", "OWASP Top 10", "Secure cookies"],
     problem:
       "A deliberately vulnerable app shipped with common web vulnerabilities. The goal was to find them, fix them, and reason about why each fix works.",
-    role: "Defensive security — identification and patching.",
+    role: "Defensive security: identification and patching.",
     features: [
       "Hardened cart/cookie handling against tampering",
       "Signature-based validation: base64-serialised cart data with an appended signature",
@@ -202,12 +202,12 @@ export const projects: Project[] = [
       { src: "images/projects/web-application-security/02-ssti-code.png", alt: "Server-side template injection in a 404 handler" },
       { src: "images/projects/web-application-security/03-serialization.png", alt: "Serialization / deserialization cycle diagram" },
     ],
-    // Defensive write-up only — no exploit payloads or step-by-step attack guides.
+    // Defensive write-up only, no exploit payloads or step-by-step attack guides.
   },
   {
     id: "mobile-632-furniture",
     title: "632 Furniture",
-    tagline: "AR furniture-shopping mobile app — Figma prototype.",
+    tagline: "AR furniture-shopping mobile app: Figma prototype.",
     category: ["UI / UX"],
     status: "Prototype",
     featured: false,
@@ -233,7 +233,7 @@ export const projects: Project[] = [
   {
     id: "ecoeats",
     title: "EcoEats",
-    tagline: "Surplus-food marketplace concept — vendor & customer flows.",
+    tagline: "Surplus-food marketplace concept: vendor & customer flows.",
     category: ["UI / UX"],
     status: "Prototype",
     featured: false,
@@ -309,7 +309,7 @@ export const projects: Project[] = [
   {
     id: "hotel-abc",
     title: "ABC Hotel",
-    tagline: "Hotel booking experience — Figma prototype.",
+    tagline: "Hotel booking experience: Figma prototype.",
     category: ["UI / UX"],
     status: "Prototype",
     featured: false,
@@ -335,7 +335,7 @@ export const projects: Project[] = [
   {
     id: "dansweb",
     title: "DansWeb",
-    tagline: "Web-courses site — early HTML, CSS & JavaScript build.",
+    tagline: "Web-courses site: early HTML, CSS & JavaScript build.",
     category: ["Web"],
     status: "Archived",
     featured: false,
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     summary:
       "An early front-end project: a fictional web-development courses site with home, pricing, and reviews pages including a review submission form. From my first steps in HTML, CSS, and JavaScript.",
     tech: ["HTML", "CSS", "JavaScript"],
-    role: "Solo — front-end.",
+    role: "Solo: front-end.",
     features: ["Multi-page layout (home, pricing, reviews)", "Review submission form", "Responsive styling"],
     outcome: "A foundational project from learning core front-end web development.",
     githubUrl: undefined,
@@ -375,7 +375,7 @@ export const projects: Project[] = [
     outcome: "A working bot exploring automation, real-time interaction, and persistence.",
     githubUrl: "https://github.com/danialafiq03/DiscordBot",
     gallery: [
-      { src: "images/projects/discord-bot/01-help-commands.png", alt: "Bot help — list of all commands" },
+      { src: "images/projects/discord-bot/01-help-commands.png", alt: "Bot help: list of all commands" },
       { src: "images/projects/discord-bot/02-music-queue.png", alt: "Music queue commands" },
       { src: "images/projects/discord-bot/03-coinflip.png", alt: "Coinflip minigame with balance" },
     ],
@@ -413,7 +413,7 @@ export const projects: Project[] = [
     summary:
       "A multiplayer RPG prototype built in Roblox Studio with Lua, featuring quests, combat, a shop, and character progression. Game logic is modular across leveling, inventory, and reward-based gameplay.",
     tech: ["Roblox Studio", "Lua"],
-    role: "Solo — gameplay systems and game logic.",
+    role: "Solo: gameplay systems and game logic.",
     features: [
       "Quest, combat, and shop systems",
       "Enemy encounters, reward-based quests, and weapon purchasing",
@@ -437,7 +437,7 @@ export const projects: Project[] = [
     year: "2026",
     accent: "emerald",
     summary:
-      "A console implementation of the board game Splendor, built as an SMU CS102 team project in Java. Models the full rule set — the token and development-card economy, nobles, turn flow, and win conditions — and ships with AI opponents at Easy/Medium/Hard difficulty.",
+      "A console implementation of the board game Splendor, built as an SMU CS102 team project in Java. Models the full rule set: the token and development-card economy, nobles, turn flow, and win conditions. Ships with AI opponents at Easy/Medium/Hard difficulty.",
     tech: ["Java", "OOP"],
     role: "Team project (SMU CS102).",
     features: [
@@ -470,7 +470,7 @@ export const projects: Project[] = [
     year: "2026",
     accent: "cyan",
     summary:
-      "Competition work spanning several AI task categories — speech-to-text, computer vision, NLP/RAG, and an autonomous game agent — using a Dockerised workflow and a cloud development environment.",
+      "Competition work spanning several AI task categories: speech-to-text, computer vision, NLP/RAG, and an autonomous game agent. Used a Dockerised workflow and a cloud development environment.",
     tech: ["Python", "Docker", "Google Cloud", "Whisper", "RAG"],
     role: "Participant.",
     features: [
@@ -482,19 +482,19 @@ export const projects: Project[] = [
     outcome: "Hands-on exposure across a broad set of AI tasks in a constrained, real competition setting.",
     lessons: ["Containerising early saves you when the environment isn't yours"],
     githubUrl: undefined, // TODO: add GitHub / writeup link
-    // High-level only — no private competition material.
+    // High-level only, no private competition material.
   },
   {
     id: "brainhack-cddc-2026",
     title: "BrainHack CDDC 2026",
-    tagline: "National cybersecurity CTF — team shortlisted for the Finals.",
+    tagline: "National cybersecurity CTF: team shortlisted for the Finals.",
     category: ["CTF / Hackathon", "Security"],
     status: "Completed",
     featured: false,
     year: "2026",
     accent: "violet",
     summary:
-      "DSTA BrainHack's Cyber Defenders Discovery Camp (CDDC) — Singapore's national cybersecurity Capture-the-Flag. After weeks of online preparatory training and a qualifying round, my team was shortlisted for the physical Finals (10–11 June 2026), solving jeopardy-style challenges across multiple security domains.",
+      "DSTA BrainHack's Cyber Defenders Discovery Camp (CDDC), Singapore's national cybersecurity Capture-the-Flag. After weeks of online preparatory training and a qualifying round, my team was shortlisted for the physical Finals (10–11 June 2026), solving jeopardy-style challenges across multiple security domains.",
     tech: ["CTF", "Reverse Engineering", "Digital Forensics", "Cryptography", "Steganography", "Linux"],
     role: "Competitor (team).",
     features: [
@@ -506,7 +506,7 @@ export const projects: Project[] = [
     outcome:
       "Shortlisted for the CDDC Finals. Flags, solutions, and sensitive challenge material are intentionally omitted; write-ups focus on methodology and defensive learning.",
     githubUrl: undefined, // TODO: add a write-up link if you publish one
-    // Defensive framing only — no active flags or private challenge material.
+    // Defensive framing only, no active flags or private challenge material.
   },
 ];
 

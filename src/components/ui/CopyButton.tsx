@@ -10,7 +10,7 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      /* clipboard unavailable — no-op */
+      /* clipboard unavailable, no-op */
     }
   };
 

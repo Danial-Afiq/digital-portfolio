@@ -14,7 +14,7 @@ export function ContactCTA() {
               Open to internships and good problems.
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-ink-soft">
-              If you're hiring or want to talk about software, security, or a project — I'd be
+              If you're hiring or want to talk about software, security, or a project, I'd be
               glad to hear from you.
             </p>
             <div className="mt-7 flex justify-center">

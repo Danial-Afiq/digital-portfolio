@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { LayoutGrid, Rows3 } from "lucide-react";
 import { projects, allCategories, sortProjects, type SortKey } from "../data/projects";
 import type { ProjectCategory } from "../types";
@@ -82,15 +83,18 @@ const CATEGORY_OPTIONS = [
 ];
 
 export function Projects() {
-  const [active, setActive] = useState<ProjectCategory | "All">("All");
+  // The category filter lives in the URL (?category=…), so other sections,
+  // e.g. Lab modules, can deep-link into a pre-filtered view.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawCategory = searchParams.get("category");
+  const active: ProjectCategory | "All" =
+    rawCategory && (allCategories as string[]).includes(rawCategory)
+      ? (rawCategory as ProjectCategory)
+      : "All";
+  const setActive = (v: ProjectCategory | "All") =>
+    setSearchParams(v === "All" ? {} : { category: v }, { replace: true });
   const [sort, setSort] = useState<SortKey>("impressive");
-  const [view, setView] = useState<View>(
-    () => (localStorage.getItem("projects-view") as View) || "list",
-  );
-
-  useEffect(() => {
-    localStorage.setItem("projects-view", view);
-  }, [view]);
+  const [view, setView] = useState<View>("list");
 
   const filtered = useMemo(() => {
     const base = active === "All" ? projects : projects.filter((p) => p.category.includes(active));
@@ -101,7 +105,7 @@ export function Projects() {
     <div className="py-14 sm:py-20">
       <Container>
         <SectionHeading eyebrow="Work" title="Projects">
-          Software, security, and product work. Filter by category — each card opens a short case
+          Software, security, and product work. Filter by category. Each card opens a short case
           study.
         </SectionHeading>
 

@@ -2,7 +2,6 @@ import { profile } from "../../data/profile";
 import { Container } from "../layout/PageShell";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Portrait } from "../ui/Portrait";
-import { SkillChips } from "./SkillChips";
 
 export function AboutStrip() {
   return (
@@ -31,9 +30,6 @@ export function AboutStrip() {
               {profile.about.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
-            </div>
-            <div className="mt-8">
-              <SkillChips />
             </div>
           </div>
         </div>

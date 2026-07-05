@@ -7,14 +7,14 @@ export const experience: ExperienceItem[] = [
     period: "Sep 2022 – Feb 2023",
     kind: "Work",
     points: [
-      "Supported Client Due Diligence (KYC) under AML/CFT policies — screening, sanctions/adverse-media checks, and documented risk findings.",
+      "Supported Client Due Diligence (KYC) under AML/CFT policies: screening, sanctions/adverse-media checks, and documented risk findings.",
       "Contributed to a cybersecurity tabletop exercise for a healthcare-tech client: drafted realistic incident injects (credential compromise, data exfiltration, cloud misconfiguration) and prepared facilitator materials.",
       "Automated routine file-handling and report tasks using AWS (S3, Lambda).",
       "Assisted audit teams with working papers, tie-outs, and evidence collection.",
     ],
   },
   {
-    role: "Full-time National Serviceman — Protective Security Command (ProCom)",
+    role: "Full-time National Serviceman, Protective Security Command (ProCom)",
     org: "Singapore Police Force",
     period: "2023 – 2025",
     kind: "Leadership",

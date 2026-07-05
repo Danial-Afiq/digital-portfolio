@@ -4,9 +4,9 @@ Drop real media here and the designed placeholders disappear automatically.
 
 ## Portrait
 
-- `portrait.jpg` — square hero photo, ~640×640px. Referenced from `src/data/profile.ts` (`photo`).
+- `portrait.jpg`, square hero photo, ~640×640px. Referenced from `src/data/profile.ts` (`photo`).
 
-## Project screenshots — one folder per project
+## Project screenshots: one folder per project
 
 Each project keeps its images in its own folder:
 

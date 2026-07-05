@@ -13,8 +13,8 @@ export function SelectedProjects() {
     <section className="py-14 sm:py-20">
       <Container>
         <SectionHeading
-          eyebrow="More work"
-          title="Also in the lab"
+          eyebrow="Archive"
+          title="More builds & experiments"
           action={
             <Link
               to="/projects"

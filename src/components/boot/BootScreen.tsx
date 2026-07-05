@@ -10,7 +10,7 @@ const BOOT_LINES = [
   "  VITE v7.3  ready in 312 ms",
   "  ➜  Local:   http://localhost:5173/",
   "  ➜  mounting components …",
-  "  ✓ compiled successfully — launching portfolio",
+  "  ✓ compiled successfully: launching portfolio",
 ];
 
 const ACCEPTED = ["", "npm run start", "npm start", "start", "run", "npm run dev"];
@@ -25,9 +25,9 @@ export function BootScreen({
   onReady,
   onClosed,
 }: {
-  /** Boot finished — reveal the site behind (fires as the overlay starts fading). */
+  /** Boot finished, reveal the site behind (fires as the overlay starts fading). */
   onReady: () => void;
-  /** Overlay fully faded out — safe to unmount. */
+  /** Overlay fully faded out, safe to unmount. */
   onClosed: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("await");
@@ -118,12 +118,12 @@ export function BootScreen({
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/70" />
-            <span className="font-mono ml-2 text-[0.7rem] text-ink-mute">danial@portfolio — bash</span>
+            <span className="font-mono ml-2 text-[0.7rem] text-ink-mute">danial@portfolio: bash</span>
           </div>
 
           {/* ASCII name banner, printed inside the terminal. Use a system
               monospace (not the JetBrains Mono webfont) so the full-block glyph
-              and space share the same advance width — otherwise rows don't line
+              and space share the same advance width, otherwise rows don't line
               up. line-height:1 tiles the blocks into solid letters. */}
           <pre
             aria-label="Danial Afiq"

@@ -50,7 +50,7 @@ export type Project = {
   /** Tech chips. */
   tech: string[];
 
-  /** Case-study depth (all optional — render only what exists). */
+  /** Case-study depth (all optional, render only what exists). */
   problem?: string;
   role?: string;
   features?: string[];

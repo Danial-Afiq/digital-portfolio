@@ -156,7 +156,7 @@ export function ProjectDetail() {
               <h2 className="font-mono mb-3 text-[0.7rem] uppercase tracking-wider text-ink-mute">
                 Role
               </h2>
-              <p className="mb-5 text-sm text-ink-soft">{project.role ?? "—"}</p>
+              <p className="mb-5 text-sm text-ink-soft">{project.role ?? "Not specified"}</p>
               <h2 className="font-mono mb-3 text-[0.7rem] uppercase tracking-wider text-ink-mute">
                 Tech
               </h2>
