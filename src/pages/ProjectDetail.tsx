@@ -59,7 +59,7 @@ export function ProjectDetail() {
         <header className="mt-6 flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-3">
-              <StatusBadge status={project.status} />
+              {project.status !== "Completed" && <StatusBadge status={project.status} />}
               {project.year && (
                 <span className="font-mono text-xs text-ink-mute">{project.year}</span>
               )}

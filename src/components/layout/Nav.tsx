@@ -15,11 +15,10 @@ export function Nav() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Scroll to the #about section, navigating home first if needed.
-  const goToAbout = () => {
+  const goToContact = () => {
     setOpen(false);
     const scroll = () =>
-      document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
     if (location.pathname === "/") {
       scroll();
     } else {
@@ -44,12 +43,9 @@ export function Nav() {
           <NavLink to="/projects" className={({ isActive }) => navClass(isActive)}>
             Projects
           </NavLink>
-          <button type="button" onClick={goToAbout} className={navClass(false)}>
-            About
-          </button>
-          <NavLink to="/contact" className={({ isActive }) => navClass(isActive)}>
+          <button type="button" onClick={goToContact} className={navClass(false)}>
             Contact
-          </NavLink>
+          </button>
           <a
             href={resumeHref}
             target="_blank"
@@ -81,12 +77,9 @@ export function Nav() {
             <NavLink to="/projects" onClick={() => setOpen(false)} className={({ isActive }) => navClass(isActive)}>
               Projects
             </NavLink>
-            <button type="button" onClick={goToAbout} className={`w-fit ${navClass(false)}`}>
-              About
-            </button>
-            <NavLink to="/contact" onClick={() => setOpen(false)} className={({ isActive }) => navClass(isActive)}>
+            <button type="button" onClick={goToContact} className={`w-fit ${navClass(false)}`}>
               Contact
-            </NavLink>
+            </button>
             <a
               href={resumeHref}
               target="_blank"

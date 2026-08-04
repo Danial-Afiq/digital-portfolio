@@ -9,6 +9,7 @@ import { TechChip, StatusBadge, CategoryChip } from "../ui/Chip";
 /** Compact card with a thumbnail, for grids (Projects page, Selected on Home). */
 export function ProjectCard({ project, className = "" }: { project: Project; className?: string }) {
   const link = primaryLink(project);
+  const showStatus = project.status !== "Completed";
 
   return (
     <article className={`card card-hover group relative flex flex-col overflow-hidden ${className}`}>
@@ -27,7 +28,7 @@ export function ProjectCard({ project, className = "" }: { project: Project; cla
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
           <CategoryChip label={project.category[0]} />
-          <StatusBadge status={project.status} />
+          {showStatus && <StatusBadge status={project.status} />}
         </div>
         <h3 className="mb-1 flex items-center gap-1 text-base font-semibold text-ink">
           {/* Stretched link makes the whole card open the case study */}
@@ -41,7 +42,7 @@ export function ProjectCard({ project, className = "" }: { project: Project; cla
         </h3>
         <p className="mb-4 flex-1 text-sm text-ink-soft">{project.tagline}</p>
         <div className="flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 4).map((t) => (
+          {project.tech.slice(0, 3).map((t) => (
             <TechChip key={t} label={t} />
           ))}
         </div>

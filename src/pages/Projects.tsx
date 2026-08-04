@@ -71,7 +71,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
 }
 
 const SORT_OPTIONS = [
-  { value: "impressive", label: "Featured" },
+  { value: "featured", label: "Featured" },
   { value: "newest", label: "Newest" },
   { value: "oldest", label: "Oldest" },
   { value: "type", label: "Type" },
@@ -93,7 +93,7 @@ export function Projects() {
       : "All";
   const setActive = (v: ProjectCategory | "All") =>
     setSearchParams(v === "All" ? {} : { category: v }, { replace: true });
-  const [sort, setSort] = useState<SortKey>("impressive");
+  const [sort, setSort] = useState<SortKey>("featured");
   const [view, setView] = useState<View>("list");
 
   const filtered = useMemo(() => {
@@ -105,8 +105,7 @@ export function Projects() {
     <div className="py-14 sm:py-20">
       <Container>
         <SectionHeading eyebrow="Work" title="Projects">
-          Software, security, and product work. Filter by category. Each card opens a short case
-          study.
+          Software, security, and product projects. Each page describes the work and my role.
         </SectionHeading>
 
         <div className="flex flex-wrap items-center justify-between gap-4">

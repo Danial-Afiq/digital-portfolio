@@ -11,7 +11,7 @@ export const projects: Project[] = [
     year: "2025",
     accent: "emerald",
     summary:
-      "A cross-platform Electron app that stores images and files locally, encrypted with AES-256 and protected by integrity checks. Built around a hardened renderer/main boundary, with generated thumbnails and lazy loading so large libraries stay fast.",
+      "An Electron app for storing files locally with AES-256 encryption and integrity checks. The renderer uses a preload API instead of direct Node access, while thumbnails and lazy loading keep larger libraries responsive.",
     tech: ["Electron", "React", "Node.js", "AES-256", "Context Isolation", "IPC"],
     problem:
       "I wanted a private place to keep sensitive files on my own machine: encrypted at rest, with no cloud dependency and no decrypted data left exposed.",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     challenges:
       "Keeping the renderer responsive while encryption and image work run in the main process, and getting packaging to behave across platforms.",
     outcome:
-      "A working desktop vault with encryption at rest, a CI build pipeline, and room to formalise key handling further.",
+      "Implemented local encryption, file browsing, and automated builds. Key management and an IPC review remain future work.",
     lessons: [
       "Electron security (context isolation, preload, IPC) is a design decision, not an add-on",
       "Perceived performance is mostly caching and lazy loading",
@@ -70,11 +70,11 @@ export const projects: Project[] = [
     year: "2022",
     accent: "amber",
     summary:
-      "A restaurant ordering and review platform built with Flask. Customers browse the menu, order, pay, and leave reviews; the app handles accounts, email notifications, spam protection, and payment via Stripe. Built and led as a team of four.",
+      "A Flask application for restaurant ordering and reviews. It includes accounts, menu browsing, checkout through Stripe, email notifications, reCAPTCHA, and an admin area.",
     tech: ["Python", "Flask", "Jinja", "Bootstrap", "Stripe API", "reCAPTCHA"],
     problem:
       "Build a complete, usable ordering-and-review system for a restaurant, front to back, as a graded team project.",
-    role: "Led a team of 4. Graded Distinction.",
+    role: "Team lead and developer in a team of four; received Distinction.",
     features: [
       "Menu browsing, ordering, and product reviews",
       "Accounts with login/registration and an admin profile area",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
       "Third-party integrations (Stripe, reCAPTCHA, email) behind clean handlers",
       "Coordinated a 4-person team and split the work across the stack",
     ],
-    outcome: "A working, graded full-stack web application delivered by a team I led.",
+    outcome: "Delivered the ordering, payment, review, account, and email workflows as a graded team project.",
     lessons: [
       "Most of the work in a full-stack app is the integrations and the edges",
       "Leading a small team is mostly clear interfaces and communication",
@@ -110,11 +110,11 @@ export const projects: Project[] = [
     year: "2022",
     accent: "violet",
     summary:
-      "A desktop tool for moving files securely across a local network. Files are encrypted and then concealed inside a cover image with steganography before transfer; the receiver decodes and decrypts the original. Access is gated by an uploaded token that acts like a second factor, with event/log monitoring.",
+      "A desktop tool for transferring files across a local network. It encrypts each file before embedding it in a cover image; the receiver extracts and decrypts the original. The application also includes token-based access and event logging.",
     tech: ["Python", "Tkinter", "MySQL", "PyStego", "Plotly", "Cryptography"],
     problem:
       "A team project to move files between machines on a LAN without exposing their contents, wrapped in a usable GUI.",
-    role: "UI designer & programmer in a team of 4. Earned grade A.",
+    role: "UI and application developer in a team of four; received grade A.",
     features: [
       "Encrypt a file, then hide it inside a cover image before sending",
       "Receiver enters sender IP + port, then decodes and decrypts the original",
@@ -127,10 +127,14 @@ export const projects: Project[] = [
       "Authentication through an uploaded access-token file",
       "Logging so transfers can be reviewed afterwards",
     ],
-    outcome: "A complete desktop app demonstrating an end-to-end secure transfer workflow on a LAN.",
+    outcome: "Implemented sender and receiver workflows for encrypted file transfer over a LAN.",
     lessons: [
       "Layering encryption and steganography is about defence in depth",
       "Security tools still live or die by their UX",
+    ],
+    improvements: [
+      "Review the authentication and key-exchange design against current practices",
+      "Add automated tests for interrupted and large-file transfers",
     ],
     diagram: {
       caption: "Encrypt → hide → transfer → recover",
@@ -180,7 +184,7 @@ export const projects: Project[] = [
       "Input validation and template safety",
       "Avoiding insecure deserialization and server-side template injection",
     ],
-    outcome: "A clear before/after of the app's security posture, framed as defensive learning.",
+    outcome: "Documented and patched insecure deserialization, template injection, and session/cart tampering in the training application.",
     lessons: ["Most web vulnerabilities come down to trusting input you shouldn't"],
     diagram: {
       caption: "Signed cart data validation",
@@ -222,7 +226,7 @@ export const projects: Project[] = [
       "AR preview of furniture in the user's space",
       "Checkout with a digital receipt and post-purchase feedback prompt",
     ],
-    outcome: "A polished mobile prototype covering the full shopping journey.",
+    outcome: "Produced a clickable prototype covering onboarding, browsing, checkout, and post-purchase feedback.",
     figmaUrl: "https://www.figma.com/proto/AUVmBm2aM2AKXKWYEtAGq5/Untitled?node-id=0-3",
     gallery: [
       { src: "images/projects/mobile-632-furniture/01-welcome.png", alt: "632 Furniture welcome screen" },
@@ -255,7 +259,7 @@ export const projects: Project[] = [
       "Designed around perishability and peak-hour workflow constraints",
       "Iterated the flows after feedback",
     ],
-    outcome: "A clickable prototype and case study covering the problem, the two user groups, and the design decisions.",
+    outcome: "Produced a clickable prototype for the vendor and customer flows, informed by a vendor interview.",
     lessons: ["Talking to one real user reshapes the whole design"],
     figmaUrl:
       "https://www.figma.com/proto/4qgz8jLmZ2irUIpDPkRCfv/EcoEats--HI-FI-Prototype---A-Testing-?node-id=49-745&starting-point-node-id=13%3A729",
@@ -300,7 +304,7 @@ export const projects: Project[] = [
       "Live online-users list and a shared chat room",
       "Login and persistent backend with MS SQL",
     ],
-    outcome: "A working realtime chat demonstrating WebSocket communication front to back.",
+    outcome: "Implemented live messaging, user presence, login, and persistence with Flask and MS SQL.",
     githubUrl: "https://github.com/danialafiq03/ChatApp",
     gallery: [
       { src: "images/projects/danschat/01-chat-room.png", alt: "DansChat chat room with online users" },
@@ -324,7 +328,7 @@ export const projects: Project[] = [
       "Room detail screens with features and pricing",
       "End-to-end booking click-through prototype",
     ],
-    outcome: "A complete, clickable design prototype of the booking flow.",
+    outcome: "Produced a clickable Figma prototype of the browsing and booking flow.",
     figmaUrl:
       "https://www.figma.com/proto/IhalcDbfxtQfLbkU1K30zo/Untitled?node-id=2-23&scaling=min-zoom&page-id=2%3A22&starting-point-node-id=2%3A23",
     gallery: [
@@ -346,7 +350,7 @@ export const projects: Project[] = [
     tech: ["HTML", "CSS", "JavaScript"],
     role: "Solo: front-end.",
     features: ["Multi-page layout (home, pricing, reviews)", "Review submission form", "Responsive styling"],
-    outcome: "A foundational project from learning core front-end web development.",
+    outcome: "Kept as an early project from learning HTML, CSS, and JavaScript.",
     githubUrl: undefined,
     gallery: [
       { src: "images/projects/dansweb/01-home.png", alt: "DansWeb home page" },
@@ -372,7 +376,7 @@ export const projects: Project[] = [
       "Coinflip minigame with a persistent balance economy",
       "Account commands backed by MySQL CRUD",
     ],
-    outcome: "A working bot exploring automation, real-time interaction, and persistence.",
+    outcome: "Implemented music queues, game commands, and persistent account balances.",
     githubUrl: "https://github.com/danialafiq03/DiscordBot",
     gallery: [
       { src: "images/projects/discord-bot/01-help-commands.png", alt: "Bot help: list of all commands" },
@@ -390,7 +394,7 @@ export const projects: Project[] = [
     year: "2026",
     accent: "emerald",
     summary:
-      "A React Native (Expo) mobile app that tracks player injuries and availability for Fantasy Premier League users and sends timely notifications so you never field an injured player.",
+      "A React Native (Expo) mobile app that tracks player injuries and availability for Fantasy Premier League users and sends notifications before team deadlines.",
     tech: ["React Native", "Expo", "JavaScript", "REST APIs"],
     role: "Personal project.",
     features: [
@@ -398,7 +402,7 @@ export const projects: Project[] = [
       "Timely push notifications before deadlines",
       "Mobile-first interface built with Expo",
     ],
-    outcome: "A practical mobile app solving a real annoyance for FPL players.",
+    outcome: "Implemented injury tracking and notification flows in React Native.",
     githubUrl: "https://github.com/ravichandran-gokool/AntiZombieFPL",
   },
   {
@@ -419,7 +423,7 @@ export const projects: Project[] = [
       "Enemy encounters, reward-based quests, and weapon purchasing",
       "Modular logic for leveling, inventory, and progression",
     ],
-    outcome: "A playable prototype demonstrating core RPG systems and modular game design.",
+    outcome: "Implemented quest, combat, shop, and reward systems in a playable Roblox prototype.",
     githubUrl: undefined,
     gallery: [
       { src: "images/projects/roblox-rpg-prototype/RPG_1.png", alt: "In-world gameplay with health and currency HUD" },
@@ -446,7 +450,8 @@ export const projects: Project[] = [
       "AI bot opponents with Easy / Medium / Hard difficulty",
       "Turn flow, scoring, and win-condition tracking",
     ],
-    outcome: "A complete, playable console version of the game with a working AI opponent.",
+    outcome: "Implemented the game rules, scoring, setup, and configurable computer opponents.",
+    improvements: ["Expand automated tests for rule and turn-order edge cases"],
     githubUrl: "https://github.com/Danial-Afiq/CS102-Splendor",
     gallery: [
       { src: "images/projects/splendor-game/Splendor_Board.png", alt: "Splendor game board: gem bank, nobles, and card tiers" },
@@ -479,7 +484,7 @@ export const projects: Project[] = [
       "Explored ASR, CV, NLP/RAG, and autonomous-agent tasks",
     ],
     engineering: ["Reproducible, containerised builds", "Working under competition time and resource constraints"],
-    outcome: "Hands-on exposure across a broad set of AI tasks in a constrained, real competition setting.",
+    outcome: "Worked across speech, vision, retrieval, and agent tasks under competition time and resource constraints.",
     lessons: ["Containerising early saves you when the environment isn't yours"],
     githubUrl: undefined, // TODO: add GitHub / writeup link
     // High-level only, no private competition material.
@@ -540,10 +545,10 @@ export const allCategories = Array.from(
 /* ------------------------------------------------------------------ */
 
 /**
- * Curated "most impressive → least" order (the default). Edit this list to
- * re-rank; any project id not listed falls to the end.
+ * Curated display order for the default Projects view. Any project id not
+ * listed falls to the end.
  */
-export const IMPRESSIVE_ORDER: string[] = [
+export const FEATURED_ORDER: string[] = [
   "secure-folder-vault",
   "secure-p2p-file-transfer",
   "splendor-game",
@@ -561,10 +566,10 @@ export const IMPRESSIVE_ORDER: string[] = [
   "dansweb",
 ];
 
-export type SortKey = "impressive" | "newest" | "oldest" | "type";
+export type SortKey = "featured" | "newest" | "oldest" | "type";
 
-const impressiveRank = (p: Project) => {
-  const i = IMPRESSIVE_ORDER.indexOf(p.id);
+const featuredRank = (p: Project) => {
+  const i = FEATURED_ORDER.indexOf(p.id);
   return i === -1 ? Number.MAX_SAFE_INTEGER : i;
 };
 
@@ -579,18 +584,18 @@ export function sortProjects(list: Project[], key: SortKey): Project[] {
   switch (key) {
     case "newest":
       return copy.sort(
-        (a, b) => (yearOf(b) ?? -Infinity) - (yearOf(a) ?? -Infinity) || impressiveRank(a) - impressiveRank(b),
+        (a, b) => (yearOf(b) ?? -Infinity) - (yearOf(a) ?? -Infinity) || featuredRank(a) - featuredRank(b),
       );
     case "oldest":
       return copy.sort(
-        (a, b) => (yearOf(a) ?? Infinity) - (yearOf(b) ?? Infinity) || impressiveRank(a) - impressiveRank(b),
+        (a, b) => (yearOf(a) ?? Infinity) - (yearOf(b) ?? Infinity) || featuredRank(a) - featuredRank(b),
       );
     case "type":
       return copy.sort(
-        (a, b) => a.category[0].localeCompare(b.category[0]) || impressiveRank(a) - impressiveRank(b),
+        (a, b) => a.category[0].localeCompare(b.category[0]) || featuredRank(a) - featuredRank(b),
       );
-    case "impressive":
+    case "featured":
     default:
-      return copy.sort((a, b) => impressiveRank(a) - impressiveRank(b));
+      return copy.sort((a, b) => featuredRank(a) - featuredRank(b));
   }
 }

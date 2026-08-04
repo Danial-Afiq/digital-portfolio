@@ -9,6 +9,7 @@ import { TechChip, StatusBadge, CategoryChip } from "../ui/Chip";
 /** Horizontal row for the Projects page list view. */
 export function ProjectListItem({ project }: { project: Project }) {
   const link = primaryLink(project);
+  const showStatus = project.status !== "Completed";
 
   return (
     <article className="card card-hover group relative flex min-h-32 overflow-hidden">
@@ -30,7 +31,7 @@ export function ProjectListItem({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col gap-1 p-4 pr-24 sm:p-5 sm:pr-32">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <CategoryChip label={project.category[0]} />
-          <StatusBadge status={project.status} />
+          {showStatus && <StatusBadge status={project.status} />}
           {project.year && (
             <span className="font-mono text-[0.7rem] text-ink-mute">{project.year}</span>
           )}
@@ -46,7 +47,7 @@ export function ProjectListItem({ project }: { project: Project }) {
         </h3>
         <p className="text-sm text-ink-soft">{project.tagline}</p>
         <div className="mt-1 hidden flex-wrap gap-1.5 sm:flex">
-          {project.tech.slice(0, 5).map((t) => (
+          {project.tech.slice(0, 3).map((t) => (
             <TechChip key={t} label={t} />
           ))}
         </div>

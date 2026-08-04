@@ -3,15 +3,13 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import { PageShell } from "./components/layout/PageShell";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { BootScreen } from "./components/boot/BootScreen";
-import { BootReadyContext } from "./components/boot/BootContext";
 import { Home } from "./pages/Home";
 import { Projects } from "./pages/Projects";
 import { ProjectDetail } from "./pages/ProjectDetail";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
 
-/** Show the boot intro once per session, and only when landing on Home. */
-function shouldBoot(): boolean {
+function shouldShowIntro(): boolean {
   if (typeof window === "undefined") return false;
   if (sessionStorage.getItem("booted") === "1") return false;
   const path = window.location.hash.replace(/^#/, "");
@@ -19,11 +17,10 @@ function shouldBoot(): boolean {
 }
 
 export default function App() {
-  const [showBoot, setShowBoot] = useState(shouldBoot);
-  const [ready, setReady] = useState(() => !shouldBoot());
+  const [showIntro, setShowIntro] = useState(shouldShowIntro);
 
   return (
-    <BootReadyContext.Provider value={ready}>
+    <>
       <HashRouter>
         <ScrollToTop />
         <PageShell>
@@ -36,16 +33,12 @@ export default function App() {
           </Routes>
         </PageShell>
       </HashRouter>
-      {showBoot && (
+      {showIntro && (
         <BootScreen
-          onReady={() => {
-            // Boot finished: reveal the site behind and let the hero type in.
-            sessionStorage.setItem("booted", "1");
-            setReady(true);
-          }}
-          onClosed={() => setShowBoot(false)}
+          onReady={() => sessionStorage.setItem("booted", "1")}
+          onClosed={() => setShowIntro(false)}
         />
       )}
-    </BootReadyContext.Provider>
+    </>
   );
 }

@@ -9,6 +9,7 @@ import { TechChip, StatusBadge } from "../ui/Chip";
 /** Large, screenshot-forward tile used in the Featured Work grid. */
 export function ProjectTile({ project }: { project: Project }) {
   const link = primaryLink(project);
+  const showStatus = project.status !== "Completed";
 
   return (
     <article className="card card-hover group relative flex flex-col overflow-hidden">
@@ -34,11 +35,11 @@ export function ProjectTile({ project }: { project: Project }) {
               {project.title}
             </Link>
           </h3>
-          <StatusBadge status={project.status} />
+          {showStatus && <StatusBadge status={project.status} />}
         </div>
         <p className="mb-4 flex-1 text-sm text-ink-soft">{project.tagline}</p>
         <div className="mb-4 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 4).map((t) => (
+          {project.tech.slice(0, 3).map((t) => (
             <TechChip key={t} label={t} />
           ))}
         </div>

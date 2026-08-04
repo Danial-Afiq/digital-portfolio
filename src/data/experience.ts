@@ -77,8 +77,6 @@ export const certifications: Certification[] = [
     issued: "Apr 2022",
     expiry: "Apr 2025",
     credentialId: "ECC8246053179",
-    // EC-Council public verification portal (enter the credential ID).
-    // TODO: replace with your direct Aspen verification link if you have one.
     verifyUrl: "https://aspen.eccouncil.org/Verify",
     image: "images/certs/ceh.jpg",
     accent: "emerald",

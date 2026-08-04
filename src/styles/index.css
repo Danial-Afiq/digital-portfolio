@@ -47,24 +47,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at 15% -5%, rgba(52, 211, 153, 0.06), transparent 30rem),
-    radial-gradient(circle at 92% 8%, rgba(167, 139, 250, 0.045), transparent 32rem),
-    var(--color-bg);
-}
-
-/* Faint grid, fading out down the page. Subtle, never distracting. */
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  background: var(--color-bg);
 }
 
 ::selection {
@@ -114,34 +97,30 @@ textarea:focus-visible {
 }
 
 .card-hover {
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transition: border-color 160ms ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-4px);
   border-color: rgba(52, 211, 153, 0.32);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .hairline {
   border-color: var(--color-line);
 }
 
-/* ------------------------------------------------------------------ */
-/*  Boot screen + terminal animations                                  */
-/* ------------------------------------------------------------------ */
 @keyframes boot-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 .boot-fade-up {
-  animation: boot-fade-up 0.5s ease both;
+  animation: boot-fade-up 0.4s ease both;
 }
 
 @keyframes caret-blink {
@@ -154,6 +133,7 @@ textarea:focus-visible {
     opacity: 0;
   }
 }
+
 .caret {
   display: inline-block;
   width: 0.55em;
@@ -164,8 +144,8 @@ textarea:focus-visible {
 .scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
+    rgba(255, 255, 255, 0.02) 0,
+    rgba(255, 255, 255, 0.02) 1px,
     transparent 1px,
     transparent 3px
   );

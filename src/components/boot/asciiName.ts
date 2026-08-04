@@ -1,8 +1,3 @@
-/**
- * Tiny 5-row block font, just the glyphs needed for the name banner.
- * Building the banner column-by-column from fixed-width glyphs guarantees
- * the rows stay aligned (no hand-tweaked spacing).
- */
 const GLYPHS: Record<string, string[]> = {
   D: ["████ ", "█   █", "█   █", "█   █", "████ "],
   A: [" ███ ", "█   █", "█████", "█   █", "█   █"],
@@ -15,11 +10,10 @@ const GLYPHS: Record<string, string[]> = {
 };
 
 export function asciiBanner(text: string): string {
-  const rows = 5;
-  const lines = Array.from({ length: rows }, () => "");
-  for (const ch of text.toUpperCase()) {
-    const glyph = GLYPHS[ch] ?? GLYPHS[" "];
-    for (let r = 0; r < rows; r++) lines[r] += glyph[r] + " ";
+  const lines = Array.from({ length: 5 }, () => "");
+  for (const character of text.toUpperCase()) {
+    const glyph = GLYPHS[character] ?? GLYPHS[" "];
+    for (let row = 0; row < lines.length; row++) lines[row] += `${glyph[row]} `;
   }
   return lines.join("\n");
 }

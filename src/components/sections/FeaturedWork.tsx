@@ -5,12 +5,9 @@ import { ProjectTile } from "../project/ProjectTile";
 
 export function FeaturedWork() {
   return (
-    <section className="py-14 sm:py-20">
+    <section className="py-16 sm:py-24">
       <Container>
-        <SectionHeading eyebrow="Featured work" title="Things I've built">
-          A few projects where engineering, security, and usability overlap. Each links to a
-          short case study.
-        </SectionHeading>
+        <SectionHeading eyebrow="Work" title="Selected projects" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project) => (
             <ProjectTile key={project.id} project={project} />

@@ -77,11 +77,6 @@ export type Project = {
   accent?: "emerald" | "violet" | "cyan" | "amber";
 };
 
-export type SkillGroup = {
-  group: string;
-  skills: string[];
-};
-
 export type ExperienceItem = {
   role: string;
   org: string;
@@ -98,7 +93,6 @@ export type Certification = {
   expiry?: string;
   credentialId?: string;
   verifyUrl?: string;
-  /** Certificate image under public/images/certs/. Falls back to a monogram. */
   image?: string;
   accent?: "emerald" | "violet" | "cyan" | "amber";
 };
@@ -106,15 +100,12 @@ export type Certification = {
 export type Profile = {
   name: string;
   role: string;
-  positioning: string;
   location: string;
   tagline: string;
-  about: string[];
-  facts: { label: string; value: string }[];
+  seeking: string;
   photo?: string;
   email?: string;
   githubUrl?: string;
   linkedinUrl?: string;
   resumeUrl: string;
-  oldSiteUrl?: string;
 };

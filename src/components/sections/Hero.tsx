@@ -4,36 +4,29 @@ import { asset } from "../../lib/asset";
 import { Container } from "../layout/PageShell";
 import { ButtonLink, ButtonAnchor } from "../ui/Button";
 import { Portrait } from "../ui/Portrait";
-import { TerminalSnippet } from "../ui/TerminalSnippet";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-20">
+    <section className="border-b border-line py-16 sm:py-24">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* Left: intro */}
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_260px]">
           <div>
-            <div className="mb-6 flex items-center gap-4">
-              <Portrait src={profile.photo} name={profile.name} className="h-16 w-16 shrink-0" />
-              <div>
-                <p className="eyebrow">{profile.location} · Available for internships</p>
-                <p className="mt-1 font-mono text-sm text-ink-soft">{profile.name}</p>
-              </div>
-            </div>
-
+            <p className="eyebrow mb-5">{profile.location} · Available for internships</p>
             <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-              {profile.role}
+              {profile.name}
               <span className="text-accent">.</span>
             </h1>
-            <p className="mt-3 font-mono text-sm text-ink-mute">{profile.positioning}</p>
-
-            <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-soft sm:text-lg">
+            <p className="mt-3 text-xl text-ink">{profile.role}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
               {profile.tagline}
+            </p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              {profile.seeking}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink to="/projects">
-                View work <ArrowRight className="h-4 w-4" />
+                Projects <ArrowRight className="h-4 w-4" />
               </ButtonLink>
               <ButtonAnchor href={asset(profile.resumeUrl) ?? "#"} variant="ghost">
                 <FileText className="h-4 w-4" /> Resume
@@ -62,11 +55,11 @@ export function Hero() {
               )}
             </div>
           </div>
-
-          {/* Right: signature terminal */}
-          <div className="lg:pl-4">
-            <TerminalSnippet />
-          </div>
+          <Portrait
+            src={profile.photo}
+            name={profile.name}
+            className="aspect-square w-full max-w-[260px] justify-self-start lg:justify-self-end"
+          />
         </div>
       </Container>
     </section>

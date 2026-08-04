@@ -26,17 +26,16 @@ const kindStyle = {
 function TimelineEntry({ item }: { item: ExperienceItem }) {
   const style = kindStyle[item.kind];
   const Icon = style.icon;
+
   return (
     <li className="group relative pb-9 pl-14 last:pb-0">
-      {/* Spine, fading out below the node (vanishes naturally on the last entry). */}
       <span
         aria-hidden
         className="absolute bottom-0 left-[1.31rem] top-12 w-px bg-gradient-to-b from-line-strong to-transparent"
       />
-      {/* Node */}
       <span
         aria-hidden
-        className={`absolute left-0 top-0 grid h-[2.65rem] w-[2.65rem] place-items-center rounded-xl border bg-surface transition-shadow group-hover:shadow-[0_0_18px_rgba(52,211,153,0.12)] ${style.node}`}
+        className={`absolute left-0 top-0 grid h-[2.65rem] w-[2.65rem] place-items-center rounded-xl border bg-surface ${style.node}`}
       >
         <Icon className="h-5 w-5" />
       </span>
@@ -49,12 +48,12 @@ function TimelineEntry({ item }: { item: ExperienceItem }) {
       </div>
       <p className={`mb-2.5 text-sm ${style.org}`}>{item.org}</p>
       <ul className="space-y-1.5">
-        {item.points.map((p, i) => (
-          <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-ink-soft">
+        {item.points.map((point, index) => (
+          <li key={index} className="flex gap-2.5 text-sm leading-relaxed text-ink-soft">
             <span aria-hidden className="font-mono mt-px select-none text-[0.7rem] leading-6 text-ink-mute">
               ▸
             </span>
-            <span>{p}</span>
+            <span>{point}</span>
           </li>
         ))}
       </ul>
@@ -80,7 +79,7 @@ function Lane({ label, items }: { label: string; items: ExperienceItem[] }) {
 
 export function Experience() {
   return (
-    <section className="border-t border-line py-14 sm:py-20">
+    <section className="py-16 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Experience & education" title="Where I've been" />
 
@@ -91,7 +90,6 @@ export function Experience() {
           </div>
         </div>
 
-        {/* Certifications: full-width image cards */}
         <div className="mt-12">
           <Certifications />
         </div>

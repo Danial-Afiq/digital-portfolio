@@ -13,6 +13,7 @@ const accentGradient: Record<Accent, string> = {
   cyan: "from-cyan-400/15",
   amber: "from-amber-400/15",
 };
+
 const accentText: Record<Accent, string> = {
   emerald: "text-emerald-300",
   violet: "text-violet-300",
@@ -26,7 +27,6 @@ function CertCard({ cert, onView }: { cert: Certification; onView: () => void })
 
   return (
     <div className="card overflow-hidden">
-      {/* Certificate image (click to expand) or monogram placeholder */}
       <button
         type="button"
         onClick={img ? onView : undefined}
@@ -60,7 +60,6 @@ function CertCard({ cert, onView }: { cert: Certification; onView: () => void })
         )}
       </button>
 
-      {/* Details */}
       <div className="p-4">
         <h4 className="text-[0.95rem] font-semibold text-ink">{cert.name}</h4>
         <p className="text-sm text-ink-soft">{cert.issuer}</p>
