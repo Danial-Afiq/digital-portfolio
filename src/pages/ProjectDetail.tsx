@@ -100,6 +100,12 @@ export function ProjectDetail() {
               <p className="text-base leading-relaxed text-ink-soft">{project.summary}</p>
             </Section>
 
+            {project.contributions && project.contributions.length > 0 && (
+              <Section title="My contribution">
+                <BulletList items={project.contributions} />
+              </Section>
+            )}
+
             {project.problem && (
               <Section title="Problem">
                 <p className="text-ink-soft">{project.problem}</p>

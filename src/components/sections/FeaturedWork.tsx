@@ -8,7 +8,7 @@ export function FeaturedWork() {
     <section className="py-16 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Work" title="Selected projects" />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {featuredProjects.map((project) => (
             <ProjectTile key={project.id} project={project} />
           ))}

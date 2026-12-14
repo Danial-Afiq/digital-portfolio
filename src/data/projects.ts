@@ -2,6 +2,82 @@ import type { Project } from "../types";
 
 export const projects: Project[] = [
   {
+    id: "tech-advisor",
+    title: "Tech Advisor",
+    tagline: "Personalised phone and GPU upgrade advice, backed by owner reviews.",
+    category: ["Web", "AI", "Cloud / DevOps"],
+    status: "Completed",
+    featured: true,
+    year: "Sep - Nov 2026",
+    accent: "violet",
+    summary:
+      "A six-person SMU CS203 project that answers whether a phone or GPU upgrade is worth considering. It combines each device's budget and priorities with changing prices, specifications and owner reviews. Java computes the upgrade verdict; a separate RAG service explains the owner evidence and assigns an A-F grade.",
+    tech: [
+      "React", "TypeScript", "Java 21", "Spring Boot", "Python", "FastAPI",
+      "PostgreSQL", "pgvector", "Docker", "GitHub Actions", "Fly.io", "Vercel",
+    ],
+    problem:
+      "A new release or price drop is only useful if it changes what makes sense for the device you already own. The project needed to turn market changes into relevant upgrade advice while making the reasoning and limitations visible.",
+    role: "Product Owner, then Tech Lead; developer in a team of six.",
+    contributions: [
+      "Coordinated project direction and integration, first as Product Owner and later as Tech Lead",
+      "Set up CI/CD and deployment across GitHub Actions, Fly.io and Vercel",
+      "Developed admin features and worked on catalogue data backfills",
+      "Reviewed shared-code changes, including migration and dependency issues in the registration flow",
+    ],
+    features: [
+      "Phone and GPU inventories with a separate budget, priorities, urgency and brand preferences for each device",
+      "Personalised recommendations with indicative prices, specification comparisons and separate owner-evidence grades",
+      "Market-change events that reassess affected devices and trigger email or in-app notifications",
+      "Filtering, saved recommendations, dismissal feedback and seller links when available",
+      "Protected admin tools for catalogue management, ingestion schedules and per-source execution logs",
+    ],
+    engineering: [
+      "Spring Boot owns authentication, persistence and the deterministic upgrade verdict; the LLM only interprets owner evidence",
+      "FastAPI retrieves product-specific review passages through pgvector, validates structured output and allows one corrective retry",
+      "Missing reviews or AI failures leave the evidence grade unavailable while preserving the rules-based verdict",
+      "JWT roles and device-ownership checks protect user data and restrict catalogue changes to admins",
+      "Pull requests run backend, frontend and Python checks; successful main-branch CI gates backend and AI deployment with health checks",
+    ],
+    challenges:
+      "External data sources and a shared database made integration harder than isolated features. The team tested sources earlier, reviewed schema changes sooner and added end-to-end checks. Real-AI tests also exposed missing user context in explanations, which led to a prompt fix and a successful rerun.",
+    outcome:
+      "Delivered the deployed user and admin journeys across five sprints. The final report records six passing rules-based scenarios and eight passing real-AI cases after the prompt fix. A local price-drop demo showed an over-budget phone becoming eligible after a market event; these focused checks do not establish quality across every product or review set.",
+    lessons: [
+      "Integration and end-to-end tests reveal gaps that unit tests alone can miss",
+      "Keeping numeric decisions separate from AI interpretation makes disagreements and failures easier to explain",
+      "Shared architecture notes and early code review help a team keep database and service boundaries consistent",
+    ],
+    improvements: [
+      "Evaluate retrieval and AI explanations against larger, more varied owner-review sets",
+      "Support configuration-specific pricing; current phone prices represent a general model and remain indicative",
+    ],
+    diagram: {
+      caption: "The upgrade verdict stays independent of the AI evidence grade",
+      nodes: [
+        { id: "market", label: "Market changes", note: "Prices / specs" },
+        { id: "score", label: "Upgrade verdict", note: "Spring Boot" },
+        { id: "evidence", label: "Owner evidence", note: "FastAPI / pgvector" },
+        { id: "dashboard", label: "User dashboard", note: "React" },
+      ],
+      flow: [
+        ["market", "score"],
+        ["score", "evidence", "viable candidates"],
+        ["evidence", "dashboard"],
+      ],
+    },
+    githubUrl: "https://github.com/Danial-Afiq/tech-advisor",
+    demoUrl: "https://tech-advisor-pink.vercel.app",
+    gallery: [
+      { src: "images/projects/tech-advisor/01-dashboard.jpg", alt: "Live demo: personalised upgrade recommendations with indicative prices and owner-review reasoning" },
+      { src: "images/projects/tech-advisor/02-devices.jpg", alt: "Live demo: phone and GPU inventory with a separate upgrade profile for each device" },
+      { src: "images/projects/tech-advisor/03-preferences.jpg", alt: "Live demo: device-specific budget, weighted priorities, urgency and brand preferences" },
+      { src: "images/projects/tech-advisor/04-comparison.png", alt: "From the final report: side-by-side specifications for an owned phone and a suggested upgrade" },
+      { src: "images/projects/tech-advisor/05-ingestion.png", alt: "From the final report: admin ingestion dashboard with source schedules, run status and execution logs" },
+      { src: "images/projects/tech-advisor/06-catalogue.png", alt: "From the final report: searchable admin catalogue with product verification, pricing and specification details" },
+    ],
+  },
+  {
     id: "secure-folder-vault",
     title: "Vault App",
     tagline: "Encrypted desktop storage for files and photos with AES-256.",
@@ -549,6 +625,7 @@ export const allCategories = Array.from(
  * listed falls to the end.
  */
 export const FEATURED_ORDER: string[] = [
+  "tech-advisor",
   "secure-folder-vault",
   "secure-p2p-file-transfer",
   "splendor-game",

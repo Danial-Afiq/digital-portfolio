@@ -53,6 +53,7 @@ export type Project = {
   /** Case-study depth (all optional, render only what exists). */
   problem?: string;
   role?: string;
+  contributions?: string[];
   features?: string[];
   engineering?: string[];
   challenges?: string;
