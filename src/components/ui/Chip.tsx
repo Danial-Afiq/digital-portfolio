@@ -10,6 +10,7 @@ export function TechChip({ label }: { label: string }) {
 }
 
 const statusColor: Record<ProjectStatus, string> = {
+  Live: "text-accent border-accent/40",
   Completed: "text-accent border-accent/40",
   "In Progress": "text-violet border-violet/40",
   Ongoing: "text-violet border-violet/40",

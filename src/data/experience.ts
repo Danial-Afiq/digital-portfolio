@@ -2,6 +2,16 @@ import type { ExperienceItem, Certification } from "../types";
 
 export const experience: ExperienceItem[] = [
   {
+    role: "Freelance Software Developer",
+    org: "2Wheelerz Trading",
+    period: "Dec 2026",
+    kind: "Work",
+    points: [
+      "Built a responsive catalogue for 17 motorcycle products and a WhatsApp cart that rechecks prices and availability.",
+      "Set up Sanity Studio and documented how the owner can publish product changes independently.",
+    ],
+  },
+  {
     role: "Digital Trust (Cloud Trust) Intern",
     org: "PwC Singapore",
     period: "Sep 2022 – Feb 2023",

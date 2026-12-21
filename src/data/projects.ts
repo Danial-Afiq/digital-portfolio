@@ -2,6 +2,83 @@ import type { Project } from "../types";
 
 export const projects: Project[] = [
   {
+    id: "2wheelerz-trading",
+    title: "2Wheelerz Trading",
+    tagline: "A motorcycle oil and filter catalogue with WhatsApp checkout.",
+    category: ["Client Work", "Web", "UI / UX", "Cloud / DevOps"],
+    status: "Live",
+    featured: true,
+    year: "Dec 2026",
+    role: "Freelance Software Developer",
+    summary:
+      "I built a storefront for a Singapore motorcycle lubricant distributor. Riders can compare 17 products and send an itemised enquiry over WhatsApp. The owner can update prices, photos and availability without touching code.",
+    tech: [
+      "JavaScript", "Vite", "GROQ", "HTML", "CSS", "TypeScript", "localStorage",
+      "Node.js", "Playwright", "Git",
+    ],
+    platforms: ["Sanity CMS", "Sanity Studio", "Cloudflare Workers Static Assets", "WhatsApp", "GitHub"],
+    skills: [
+      "Client communication", "Responsive web design", "Content modelling",
+      "API integration", "Cart validation", "Browser testing", "Deployment", "Technical writing",
+    ],
+    problem:
+      "Two Yamaha oil filters can have the same name but different part numbers and prices. The shop needed enough detail in each enquiry to identify the right item. The owner also wanted to manage stock manually and keep monthly costs low.",
+    contributions: [
+      "Adapted the client’s design for phones and desktops. I revised the colour scheme, distributor logos and featured products after feedback.",
+      "Organised seven engine oils, eight filters and two gear oils into a catalogue with linked brand and category filters.",
+      "Built a Sanity Studio editor for products and business details, then wrote an owner’s guide to publishing changes and marking items out of stock.",
+      "Added product details, quantity controls and a saved cart, plus service information, directions and direct contact links.",
+    ],
+    diagram: {
+      caption: "The owner publishes once. The cart checks the latest listing before creating a draft.",
+      nodes: [
+        { id: "studio", label: "Sanity Studio", note: "Owner edits" },
+        { id: "shop", label: "Storefront", note: "GROQ via CDN" },
+        { id: "cart", label: "Cart review", note: "Direct API" },
+        { id: "draft", label: "WhatsApp", note: "Rider sends" },
+      ],
+      flow: [["studio", "shop"], ["shop", "cart"], ["cart", "draft"]],
+    },
+    decisions: [
+      {
+        title: "Why WhatsApp checkout?",
+        explanation:
+          "The seller still needs to confirm stock, delivery and payment. I built a draft that includes each variant, quantity, price and estimated SGD subtotal. The rider reviews and sends it. The site never reserves stock or stores customer details.",
+      },
+      {
+        title: "Keeping recurring costs low",
+        explanation:
+          "Vite builds static files that Cloudflare serves directly. The browser reads published listings from Sanity, so a price change needs no redeployment. This avoids running a custom server, order database or payment gateway. The setup targets free usage limits, with any custom domain priced separately.",
+      },
+    ],
+    engineering: [
+      "I used Sanity’s CDN for browsing and bypassed the cache at checkout. Changed prices and variants need approval, and unavailable items block checkout.",
+      "I saved only product snapshots and quantities in localStorage, matched products by document ID and calculated totals in integer cents.",
+      "I used Node.js tests for cart recovery and rounding, and Playwright to simulate stock changes, network failures and cancelled checkouts.",
+    ],
+    outcome:
+      "The live storefront includes all 17 product photos and listings. A rider can return to a saved cart and prepare an enquiry that identifies the exact oil grade, pack size or filter part number.",
+    lessons: [
+      "Working through the client’s product list changed my data model. Engine oils need standards, filters need part numbers and some gear oils only need a size.",
+      "I learned to make the seller’s role clear before checkout. Calling the subtotal an estimate tells riders that the seller still needs to confirm delivery and payment.",
+      "Writing the owner’s guide helped me see the difference between temporarily hiding a product, marking it unavailable and replacing a variant that someone may have saved.",
+    ],
+    demoUrl: "https://2wheelerztradingsg.com/",
+    githubUrl: "https://github.com/Danial-Afiq/2wheelerz-website",
+    privateRepo: true,
+    gallery: [
+      { src: "images/projects/2wheelerz-trading/home.jpg", alt: "Storefront homepage with the GRANTT and PETRONAS distributor logos" },
+      { src: "images/projects/2wheelerz-trading/filters.jpg", alt: "Shop filtered to 4T oils, with grades, pack sizes and SGD prices" },
+      { src: "images/projects/2wheelerz-trading/cart.jpg", alt: "Cart with an engine oil and a Yamaha filter ready for a WhatsApp enquiry" },
+    ],
+    mobileScreens: [
+      { src: "images/projects/2wheelerz-trading/mobile-shop.jpg", caption: "Browse the catalogue", alt: "Two-column mobile shop with brand and category filters" },
+      { src: "images/projects/2wheelerz-trading/mobile-product.jpg", caption: "Check the part number", alt: "Yamaha oil filter details with part number, availability and quantity controls" },
+      { src: "images/projects/2wheelerz-trading/mobile-cart.jpg", caption: "Review the enquiry", alt: "Mobile cart showing two products, an estimated S$36 subtotal and the WhatsApp button" },
+    ],
+  },
+
+  {
     id: "tech-advisor",
     title: "Tech Advisor",
     tagline: "Personalised phone and GPU upgrade advice, backed by owner reviews.",
@@ -605,7 +682,7 @@ export function projectLinks(p: Project): { kind: ProjectLinkKind; href: string;
   const links: { kind: ProjectLinkKind; href: string; label: string }[] = [];
   if (p.demoUrl) links.push({ kind: "demo", href: p.demoUrl, label: "Live demo" });
   if (p.figmaUrl) links.push({ kind: "figma", href: p.figmaUrl, label: "Prototype" });
-  if (p.githubUrl) links.push({ kind: "github", href: p.githubUrl, label: "GitHub" });
+  if (p.githubUrl) links.push({ kind: "github", href: p.githubUrl, label: p.privateRepo ? "GitHub (private)" : "GitHub" });
   return links;
 }
 
@@ -625,6 +702,7 @@ export const allCategories = Array.from(
  * listed falls to the end.
  */
 export const FEATURED_ORDER: string[] = [
+  "2wheelerz-trading",
   "tech-advisor",
   "secure-folder-vault",
   "secure-p2p-file-transfer",

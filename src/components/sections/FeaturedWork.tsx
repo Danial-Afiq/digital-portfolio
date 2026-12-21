@@ -10,7 +10,7 @@ export function FeaturedWork() {
         <SectionHeading eyebrow="Work" title="Selected projects" />
         <div className="grid gap-6 md:grid-cols-2">
           {featuredProjects.map((project) => (
-            <ProjectTile key={project.id} project={project} />
+            <ProjectTile key={project.id} project={project} wide={project.category.includes("Client Work")} />
           ))}
         </div>
       </Container>

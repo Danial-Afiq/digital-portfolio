@@ -13,22 +13,17 @@ export function ProjectListItem({ project }: { project: Project }) {
 
   return (
     <article className="card card-hover group relative flex min-h-32 overflow-hidden">
-      <div className="w-28 shrink-0 sm:w-52">
+      <div className="w-24 shrink-0 sm:w-52">
         <ScreenshotFrame
           fill
           src={coverOf(project)}
           alt={`${project.title} preview`}
           label={project.title}
           accent={project.accent}
-          className="border-r border-line"
+          className={`border-r border-line ${project.mobileScreens ? "max-sm:[&_img]:object-[82%_center]" : ""}`}
         />
       </div>
-      {link && (
-        <div className="absolute right-3 top-3 z-10">
-          <ProjectLinkButtons links={[link]} size="sm" overlay />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col gap-1 p-4 pr-24 sm:p-5 sm:pr-32">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 p-4 sm:p-5 sm:pr-32">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <CategoryChip label={project.category[0]} />
           {showStatus && <StatusBadge status={project.status} />}
@@ -51,6 +46,11 @@ export function ProjectListItem({ project }: { project: Project }) {
             <TechChip key={t} label={t} />
           ))}
         </div>
+        {link && (
+          <div className="mt-2 self-start sm:absolute sm:right-3 sm:top-3 sm:mt-0">
+            <ProjectLinkButtons links={[link]} size="sm" overlay />
+          </div>
+        )}
       </div>
     </article>
   );

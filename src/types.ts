@@ -1,6 +1,7 @@
-export type ProjectStatus = "Completed" | "In Progress" | "Prototype" | "Ongoing" | "Archived";
+export type ProjectStatus = "Completed" | "Live" | "In Progress" | "Prototype" | "Ongoing" | "Archived";
 
 export type ProjectCategory =
+  | "Client Work"
   | "Software"
   | "Security"
   | "Web"
@@ -49,6 +50,8 @@ export type Project = {
 
   /** Tech chips. */
   tech: string[];
+  platforms?: string[];
+  skills?: string[];
 
   /** Case-study depth (all optional, render only what exists). */
   problem?: string;
@@ -56,6 +59,7 @@ export type Project = {
   contributions?: string[];
   features?: string[];
   engineering?: string[];
+  decisions?: { title: string; explanation: string }[];
   challenges?: string;
   outcome?: string;
   lessons?: string[];
@@ -68,9 +72,11 @@ export type Project = {
    * item doubles as the tile/cover image (use an image, not a video, first).
    */
   gallery?: GalleryItem[];
+  mobileScreens?: { src: string; alt: string; caption: string }[];
 
   /** Links. Use undefined when not yet available. */
   githubUrl?: string;
+  privateRepo?: boolean;
   demoUrl?: string;
   figmaUrl?: string;
 
